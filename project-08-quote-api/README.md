@@ -1,83 +1,71 @@
-# Project 08: Quote API (Flask + Docker)
+# Project 08: Quote API (Flask + Docker + AWS EC2)
+Live Demo: http://16.179.67.206/
 
 ## Overview
 
-> A lightweight REST API built with Flask and Docker, designed to serve random motivational quotes through HTTP endpoints.
+A lightweight REST API built with Flask and Docker that serves random motivational quotes through HTTP endpoints.
 
-This project introduces backend API development concepts such as routing, JSON responses, containerization, and service deployment using Docker.
+The application is containerized using Docker and deployed on an AWS EC2 Ubuntu instance, making it publicly accessible over HTTP.
 
----
+## Live Deployment
+
+**Public URL:** http://16.179.67.206/
+
+**Docker Hub Image:** `yasmin478/quote-api:v2`
+
+The application is served using Gunicorn inside the Docker container.
 
 ## Features
 
-* REST API built with Flask
-* Random quote generation
-* Health check endpoint
-* JSON API responses
-* Dockerized application
-* Lightweight Python container image
-* Runs as a persistent web service
-* Accessible through browser and `curl`
-
----
+- REST API built with Flask
+- Random motivational quote generation
+- Health check endpoint
+- JSON API responses
+- Docker containerization
+- Gunicorn application server
+- AWS EC2 deployment
+- Public HTTP access
+- Container restart policy
 
 ## Tech Stack
 
-* Python
-* Flask
-* Docker
-* HTTP / REST APIs
-
----
+- Python
+- Flask
+- Gunicorn
+- Docker
+- Docker Hub
+- AWS EC2
+- Ubuntu Linux
+- GitHub Actions
+- HTTP / REST APIs
 
 ## API Routes
 
-### 🔹 Home Route
+### Home Route
 
-```text
-GET /
-```
+`GET /`
 
-Returns API information and available routes.
+Returns API information and available endpoints.
 
----
+### Random Quote
 
-### 🔹 Random Quote
+`GET /random`
 
-```text
-GET /random
-```
+Returns a randomly selected motivational quote with its author.
 
-Returns a random motivational quote.
+### Health Check
 
-Example response:
+`GET /health`
 
-```json
-{
-  "author": "Albert Einstein",
-  "quote": "The person who never made a mistake never tried anything new."
-}
-```
-
----
-
-### 🔹 Health Check
-
-```text
-GET /health
-```
-
-Returns application health status.
+Returns the application health status.
 
 Example response:
 
 ```json
 {
-  "status": "healthy and running"
+  "status": "healthy"
 }
 ```
-
----
 
 ## Project Structure
 
@@ -88,188 +76,155 @@ project-08-quote-api/
 ├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
-├── README.md
-└── venv/
+├── .gitignore
+└── README.md
 ```
-
-> Note: `venv/` is ignored using `.gitignore`.
-
----
 
 ## Run Locally
 
-### Activate virtual environment
+Activate the virtual environment:
 
 ```bash
 source venv/bin/activate
 ```
 
-### Run Flask application
+Run the Flask application:
 
 ```bash
 python3 app.py
 ```
 
-Application runs on:
+Access:
 
-```text
-http://localhost:5000
-```
-
----
+`http://localhost:5000`
 
 ## Run with Docker
 
-### Build Docker image
+Build the image:
 
 ```bash
-docker build -t quote-api .
+docker build -t quote-api:local .
 ```
 
-### Run container
+Run the container:
 
 ```bash
-docker run -d -p 5000:5000 --name quote-api yasmin478/quote-api:latest
+docker run -d \
+  --name quote-api \
+  -p 5000:5000 \
+  quote-api:local
 ```
 
-Access application:
+Test the API:
 
-```text
-http://localhost:5000
+```bash
+curl http://localhost:5000/
+curl http://localhost:5000/random
+curl http://localhost:5000/health
 ```
-
-Test API:
-
-``` curl http://localhost:5000/random
-```
-
----
 
 ## Docker Hub
 
-Docker image is published on Docker Hub for deployment and reuse.
+The updated Docker image is published on Docker Hub.
 
-Image:
-
-```yasmin478/quote-api:latest
+```text
+yasmin478/quote-api:v2
 ```
 
----
+Pull the image:
 
-## CI/CD Pipeline
-
-This project uses GitHub Actions for automated CI/CD.
-
-### Workflow automation includes:
-
-- Building Docker images automatically
-- Logging into Docker Hub securely using GitHub Secrets
-- Automatically pushing updated images to Docker Hub on every push to the main branch
-
-### Pipeline Flow:
-
-GitHub Push
-↓
-GitHub Actions
-↓
-Docker Build
-↓
-Docker Hub Push
-
----
+```bash
+docker pull yasmin478/quote-api:v2
+```
 
 ## AWS EC2 Deployment
 
-The application was deployed on an AWS EC2 Ubuntu instance using Docker.
+The application was deployed on an Ubuntu EC2 instance using Docker.
 
-Deployment process included:
+Deployment steps:
 
-- Launching EC2 instance
-- Configuring Security Groups
-- Installing Docker on EC2
-- Pulling Docker image from Docker Hub
-- Running the containerized application publicly
+1. Launched an AWS EC2 instance.
+2. Configured SSH access through an AWS Security Group.
+3. Installed Docker on the Ubuntu server.
+4. Pulled the application image from Docker Hub.
+5. Ran the container with an automatic restart policy.
+6. Configured inbound HTTP access through port 80.
+7. Verified the publicly accessible API endpoints.
 
-The API was tested using both browser requests and curl commands.
+Container deployment command:
 
----
+```bash
+docker run -d \
+  --name quote-api \
+  --restart unless-stopped \
+  -p 80:5000 \
+  yasmin478/quote-api:v2
+```
 
-## Docker Concepts Used
+The API is accessible through the EC2 public IPv4 address.
 
-* Dockerfile
-* Base images
-* Containerized web services
-* Port mapping (`-p 5000:5000`)
-* Image building
-* Running containers
-* `.dockerignore`
+## CI/CD
 
----
+The project includes a GitHub Actions workflow for Docker image automation.
 
-## External API
+The workflow includes:
 
-This project fetches live quotes from the ZenQuotes API:
+- Building Docker images.
+- Authenticating with Docker Hub using GitHub Secrets.
+- Publishing images to Docker Hub.
 
-https://zenquotes.io/api/random
+Pipeline flow:
 
----
+```text
+GitHub Push
+     |
+     v
+GitHub Actions
+     |
+     v
+Docker Build
+     |
+     v
+Docker Hub Push
+```
 
-## How It Works
+## Networking and Troubleshooting
 
-1. Flask starts an HTTP server
-2. API routes handle incoming requests
-3. Flask sends a request to the external ZenQuotes API
-4. Quote data is processed and returned as JSON
-5. Docker container exposes application on port 5000
+Concepts practised:
 
----
-
-## Networking & Debugging Concepts Practiced
-
-- localhost vs 0.0.0.0
+- `localhost` vs `0.0.0.0`
 - Docker port mapping
 - Container networking
-- EC2 security groups
+- AWS Security Groups
+- SSH connectivity
 - Public vs internal network access
-- Debugging failed external connections
-- Using curl for API testing
-- Inspecting containers using docker ps and docker logs
-
----
+- HTTP connectivity testing
+- Container inspection using `docker ps`
+- Application logs using `docker logs`
+- Troubleshooting connection timeouts
 
 ## Key Learnings
 
-* Building REST APIs using Flask
-* Creating HTTP routes
-* Returning JSON responses
-* Dockerizing Python applications
-* Container networking and port mapping
-* Python virtual environments (`venv`)
-* API integration using `requests`
-* Debugging container networking 
-* Handling external API failures/timeouts
-* GitHub Actions CI/CD workflows
-* Docker Hub automation
-* AWS EC2 deployment
-* Cloud networking basics
-* Debugging deployment/networking issues
-
----
+- Building REST APIs with Flask.
+- Containerizing Python applications.
+- Using Gunicorn as an application server.
+- Building and publishing Docker images.
+- Deploying containerized applications on AWS EC2.
+- Configuring cloud network access and security groups.
+- Managing Docker containers and restart policies.
+- Troubleshooting Linux, Docker, and networking issues.
+- Automating Docker builds and publishing with GitHub Actions.
 
 ## Future Improvements
 
-- Add quote categories
-- Add structured logging
-- Add monitoring and metrics
-- Add reverse proxy using Nginx
-- Add API authentication
-- Kubernetes deployment
-- Automated production deployment
-
----
+- Add structured application logging.
+- Introduce HTTPS using a domain and reverse proxy.
+- Add monitoring and metrics.
+- Add automated deployment to AWS.
+- Explore Kubernetes deployment using Helm.
 
 ## Author
 
 **Yasmin Ara Islam**
 
-Production-style DevOps project demonstrating Flask APIs, Docker containerization, and web service deployment.
+A hands-on DevOps portfolio project demonstrating REST API development, Docker containerization, CI/CD automation, and cloud deployment using AWS EC2.
