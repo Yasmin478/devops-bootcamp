@@ -8,14 +8,33 @@
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=github-actions&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS_EC2-FF9900?logo=amazonaws&logoColor=white)
 
-> Building production-ready DevOps skills through hands-on projects, debugging, and continuous learning.
+> Building practical DevOps skills through hands-on projects, troubleshooting, automation, and continuous learning.
 
 > A structured, hands-on portfolio documenting my journey toward becoming a **Junior DevOps & Cloud Engineer** through real-world projects focused on Linux, automation, containers, cloud infrastructure, CI/CD, and Kubernetes.
 
 ---
 
+## 🚀 Featured Live Project
+
+### Quote API — Deployed on AWS EC2
+
+**Live Demo:** http://16.179.67.206/  
+**Health Check:** http://16.179.67.206/health  
+**Random Quote:** http://16.179.67.206/random
+
+**Project Documentation:** [Project 08 – Quote API](./project-08-quote-api/README.md)
+
+A Flask REST API containerized with Docker and deployed on an Ubuntu AWS EC2 instance using Gunicorn.
+
+**Technologies:** Python, Flask, Gunicorn, Docker, Docker Hub, AWS EC2, GitHub Actions.
+
+**Docker Hub Image:** `yasmin478/quote-api:v2`
+
+---
+
 ## Table of Contents
 
+- [Featured Live Project](#-featured-live-project)
 - [Professional Objective](#professional-objective)
 - [Highlights](#highlights)
 - [Repository Statistics](#repository-statistics)
@@ -27,7 +46,6 @@
 - [Troubleshooting Experience](#troubleshooting-experience)
 - [Learning Philosophy](#learning-philosophy)
 - [Projects](#projects)
-- [Current Progress](#current-progress)
 - [Author](#author)
 
 ---
@@ -57,16 +75,16 @@ The objective of this repository is to demonstrate practical experience with mod
 
 ## Repository Statistics
 
-|          Metric           |      Details       |
-|---------------------------|--------------------|
-| Projects Completed        |         9          |
-| Linux Automation Projects |         6          |
-| Backend Applications      |         2          |
-| Kubernetes Learning Lab   |         1          |
-| Technologies Used         |        15+         |
-| CI/CD Workflows           |         3          |
-| Cloud Platform            |      AWS EC2       |
-| Container Technologies    | Docker, Kubernetes |
+| Metric                    |       Details     |
+|---------------------------|-------------------|
+| Projects Completed        |         9         |
+| Linux Automation Projects |         6         |
+| Backend Applications      |         2         |
+| Kubernetes Learning Lab   |         1         |
+| Technologies Used         |        15+        |
+| CI/CD Workflows           |         3         |
+| Cloud Platform            |      AWS EC2      |
+| Container Technologies    | Docker, Kubernetes|
 
 ---
 
@@ -277,20 +295,22 @@ Hands-on experience with:
 
 ## CI/CD Workflow
 
+The GitHub Actions workflow builds and publishes Docker images. The EC2 deployment is performed separately.
+
 ```text
 GitHub
-   │
-   ▼
+   |
+   v
 GitHub Actions
-   │
-   ▼
+   |
+   v
 Docker Build
-   │
-   ▼
+   |
+   v
 Docker Hub
-   │
-   ▼
-AWS EC2 Deployment
+   |
+   v
+Manual Deployment to AWS EC2
 ```
 
 ---
@@ -528,17 +548,17 @@ A Dockerized Bash application that retrieves real-time weather information from 
 
 ```text
 GitHub
-   │
-   ▼
+   |
+   v
 GitHub Actions
-   │
-   ▼
+   |
+   v
 Docker Build
-   │
-   ▼
+   |
+   v
 Docker Hub
-   │
-   ▼
+   |
+   v
 AWS EC2
 ```
 
@@ -548,28 +568,30 @@ AWS EC2
 
 [View Project](./project-08-quote-api)
 
-A lightweight REST API built with Flask, containerized with Docker, automatically deployed using GitHub Actions, and hosted on AWS EC2.
+**Live Demo:** http://16.179.67.206/  
+**Docker Hub Image:** `yasmin478/quote-api:v2`
+
+A Flask REST API containerized with Docker and deployed on AWS EC2 using Gunicorn. GitHub Actions automates Docker image building and publishing to Docker Hub.
 
 ### Features
 
 - Flask REST API
 - Random quote endpoint
-- Health endpoint
+- Health check endpoint
 - JSON responses
 - Docker containerization
 - GitHub Actions CI/CD
-- Docker Hub publishing
-- AWS deployment
+- Docker Hub image publishing
+- AWS EC2 deployment
 
 ### Skills Demonstrated
 
-- Python
-- Flask
-- Docker
-- REST APIs
+- Python and Flask
+- Docker and Docker Hub
 - GitHub Actions
 - AWS EC2
-- Networking
+- Linux server administration
+- Networking and security groups
 - Deployment troubleshooting
 
 ---
@@ -677,50 +699,19 @@ Built and debugged:
 
 ```text
 Internet / Browser
-        │
-        ▼
-     Ingress
-        │
- ┌──────┴──────┐
- │             │
- ▼             ▼
-Nginx      Flask API
- │             │
- ▼             ▼
-ClusterIP Services
- │             │
- └──────┬──────┘
-        ▼
-     Kubernetes Pods
+       |
+       v
+    Ingress
+       |
+       v
+ Kubernetes Services
+       |
+       v
+ Kubernetes Pods
+   |          |
+   v          v
+ Nginx      Flask API
 ```
-
----
-
-## Current Progress
-
-### Completed
-
-- Linux Administration
-- Bash Scripting
-- Git & GitHub
-- Docker
-- GitHub Actions
-- AWS EC2
-- Kubernetes Fundamentals (through Ingress)
-
-### Currently Learning
-
-- Helm
-- Prometheus
-- Grafana
-
-### Next Goals
-
-- Deploy production-ready applications using Helm
-- Monitor Kubernetes clusters with Prometheus
-- Build dashboards with Grafana
-- Strengthen CI/CD and cloud-native skills
-- Begin applying for Junior DevOps and Cloud Engineer roles
 
 ---
 
